@@ -1,0 +1,6 @@
+{
+  "name": "PIXELFORGE AI",
+  "description": "Pure client-side AI photo enhancer running locally on your GPU and CPU with WebGPU, WebAssembly, and ONNX Runtime Web.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

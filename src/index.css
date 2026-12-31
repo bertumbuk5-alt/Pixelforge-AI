@@ -1,0 +1,317 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #0d0e11;
+  --color-panel: #14161b;
+  --color-surface: #1a1d24;
+  --color-stage: #090a0d;
+  --color-hairline: #23262f;
+  --color-hairline-strong: #2f3340;
+  --color-ink: #e6e8ee;
+  --color-ink-muted: #989fae;
+  --color-ink-subtle: #6e7585;
+  --color-accent: #4f6ef7;
+  --color-accent-hover: #607df9;
+  --color-accent-violet: #7c6bf5;
+}
+
+:root {
+  --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-press: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-panel: 220ms;
+  --dur-page: 240ms;
+  --press-scale: 0.978;
+}
+
+html[data-anim-quality="performance"] {
+  --dur-fast: 80ms;
+  --dur-base: 110ms;
+  --dur-panel: 120ms;
+  --dur-page: 120ms;
+  --press-scale: 0.99;
+}
+
+html[data-anim-quality="full"] {
+  --dur-fast: 140ms;
+  --dur-base: 210ms;
+  --dur-panel: 260ms;
+  --dur-page: 300ms;
+  --press-scale: 0.97;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #0d0e11;
+    color: #e6e8ee;
+    font-family: var(--font-sans);
+    letter-spacing: 0.005em;
+  }
+
+  /* Consistent subtle tactile button press & hover across the app */
+  button:not(:disabled):not([role="slider"]),
+  a[href] {
+    transition:
+      background-color var(--dur-fast) var(--ease-studio),
+      border-color var(--dur-fast) var(--ease-studio),
+      color var(--dur-fast) var(--ease-studio),
+      opacity var(--dur-fast) var(--ease-studio),
+      transform var(--dur-fast) var(--ease-press),
+      box-shadow var(--dur-fast) var(--ease-studio);
+  }
+
+  button:not(:disabled):not([role="slider"]):active {
+    transform: scale(var(--press-scale));
+  }
+
+  select,
+  input[type="text"] {
+    transition:
+      border-color var(--dur-fast) var(--ease-studio),
+      background-color var(--dur-fast) var(--ease-studio),
+      box-shadow var(--dur-fast) var(--ease-studio);
+  }
+
+  /* Custom refined scrollbars for dark studio */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0d0e11;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #282c36;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #363b49;
+  }
+}
+
+/* Transparency checkerboard for PNG/WEBP alpha inspection */
+.checkerboard-bg {
+  background-color: #13151a;
+  background-image:
+    linear-gradient(45deg, #1b1e26 25%, transparent 25%),
+    linear-gradient(-45deg, #1b1e26 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1b1e26 75%),
+    linear-gradient(-45deg, transparent 75%, #1b1e26 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}
+
+/* Compositor-only keyframes */
+@keyframes pf-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pf-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pf-modal-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pf-modal-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pf-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pf-toast-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+}
+
+@keyframes pf-progress-sheen {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+@keyframes pf-tab-indicator {
+  from {
+    opacity: 0.4;
+    transform: scaleX(0.65);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+.pf-page-enter {
+  animation: pf-page-in var(--dur-page) var(--ease-studio) both;
+}
+
+.pf-panel-enter {
+  animation: pf-panel-in var(--dur-panel) var(--ease-studio) both;
+}
+
+.pf-modal-backdrop {
+  animation: pf-modal-backdrop-in var(--dur-base) var(--ease-studio) both;
+}
+
+.pf-modal-card {
+  animation: pf-modal-card-in var(--dur-panel) var(--ease-studio) both;
+}
+
+.pf-toast-enter {
+  animation: pf-toast-in var(--dur-panel) var(--ease-studio) both;
+}
+
+.pf-toast-exit {
+  animation: pf-toast-out 160ms var(--ease-studio) both;
+}
+
+.pf-tab-bar {
+  transform-origin: center;
+  animation: pf-tab-indicator var(--dur-base) var(--ease-studio) both;
+}
+
+.pf-progress-active {
+  position: relative;
+  overflow: hidden;
+}
+
+.pf-progress-active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  animation: pf-progress-sheen 1.5s linear infinite;
+}
+
+/* Performance mode skips decorative sheen and nonessential entrance displacement */
+html[data-anim-quality="performance"] .pf-progress-active::after {
+  display: none;
+}
+
+html[data-anim-quality="performance"] .pf-page-enter,
+html[data-anim-quality="performance"] .pf-panel-enter {
+  animation-name: pf-modal-backdrop-in;
+}
+
+/* Full mode enables subtle card lift on interactive mode tiles */
+html[data-anim-quality="full"] .pf-interactive-surface:hover {
+  transform: translateY(-1px);
+}
+
+/* User disabled OR OS reduced motion: strip nonessential transitions cleanly */
+html[data-animations="off"] *,
+html[data-animations="off"] *::before,
+html[data-animations="off"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-animations="off"] .pf-progress-active::after {
+  display: none !important;
+}
+
+html[data-animations="off"] button:not(:disabled):active {
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .pf-progress-active::after {
+    display: none !important;
+  }
+}
+
+/* Subtle range input styling */
+input[type="range"].studio-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: #252935;
+  outline: none;
+}
+input[type="range"].studio-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #e6e8ee;
+  border: 2px solid #4f6ef7;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-press), border-color var(--dur-fast) var(--ease-studio);
+}
+input[type="range"].studio-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+input[type="range"].studio-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #e6e8ee;
+  border: 2px solid #4f6ef7;
+  cursor: pointer;
+}
